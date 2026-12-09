@@ -3,15 +3,17 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mini-diary"
-version = "0.0.1"
+name = "mini_diary"
+version = "0.0.2"
 description = "Личный дневник в командной строке с поиском по дате, метками и оценкой настроения."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Юлия Киташина"}]
 
 [project.scripts]
-mini-diary = "mini_diary.diary:run_cli"
+mini_diary = "mini_diary_cli:run_cli"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["mini_diary"]
+py-modules = ["mini_diary_cli"]
+package-dir = {"" = "bin", mini_diary = "src/mini_diary"}
