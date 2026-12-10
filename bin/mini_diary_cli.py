@@ -3,6 +3,7 @@
 
 import argparse
 import sqlite3
+import sys
 from contextlib import closing
 
 import mini_diary
@@ -34,13 +35,16 @@ def run_cli() -> None:
     """Выполняет команду, указанную в аргументах командной строки.
 
     Параметр --file задаёт путь к базе. По умолчанию используется diary.sqlite3
-    в текущей папке. Результат выбранной команды выводится в терминал.
+    в текущей папке. Без аргументов программа выводит справку.
 
     :return: None после успешного выполнения команды.
     :raises SystemExit: При неверных аргументах или ошибке работы с дневником
         программа сообщает причину и завершает работу с кодом 2.
     """
     parser = build_parser()
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return
     args = parser.parse_args()
     try:
         with closing(sqlite3.connect(args.file)) as connection:
